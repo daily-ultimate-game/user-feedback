@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Games - User Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            color: #333;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .game-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .game-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .game-input {
+            display: none;
+        }
+
+        .game-label {
+            display: block;
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .game-label:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-label span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-input:checked + .game-label {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .game-input:checked + .game-label:before {
+            opacity: 1;
+        }
+
+        .game-input:checked + .game-label span {
+            color: white;
+        }
+
+        .rating-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .rating-item {
+            text-align: center;
+        }
+
+        .rating-input {
+            display: none;
+        }
+
+        .rating-label {
+            display: block;
+            padding: 12px 8px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .rating-input:checked + .rating-label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .feedback-aspects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .aspect-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .aspect-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-input {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .game-emoji {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .game-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .rating-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1 class="form-title">🎮 Ultimate Games Feedback</h1>
+            <p class="form-subtitle">Help us make our games even more awesome!</p>
+        </div>
+        
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="playerName" class="form-label">Player Name <span class="required">*</span></label>
+                <input type="text" id="playerName" name="playerName" class="form-input" placeholder="Enter your gaming alias or real name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Which Ultimate Game are you providing feedback on? <span class="required">*</span></label>
+                <div class="game-selection">
+                    <div class="game-item">
+                        <input type="radio" id="snake" name="game" value="ultimate-snake" class="game-input" required>
+                        <label for="snake" class="game-label">
+                            <span><span class="game-emoji">🐍</span>Ultimate Snake</span>
+                        </label>
+                    </div>
+                    <div class="game-item">
+                        <input type="radio" id="pong" name="game" value="ultimate-pong" class="game-input">
+                        <label for="pong" class="game-label">
+                            <span><span class="game-emoji">🏓</span>Ultimate Pong</span>
+                        </label>
+                    </div>
+                    <div class="game-item">
+                        <input type="radio" id="spaceinvaders" name="game" value="ultimate-space_invaders" class="game-input">
+                        <label for="spaceinvaders" class="game-label">
+                            <span><span class="game-emoji">👾</span>Ultimate Space Invaders</span>
+                        </label>
+                    </div>
+                    <div class="game-item">
+                        <input type="radio" id="tetris" name="game" value="ultimate-tetris" class="game-input">
+                        <label for="tetris" class="game-label">
+                            <span><span class="game-emoji">🧩</span>Ultimate Tetris</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Overall Game Rating <span class="required">*</span></label>
+                <div class="rating-grid">
+                    <div class="rating-item">
+                        <input type="radio" id="rating1" name="rating" value="1" class="rating-input" required>
+                        <label for="rating1" class="rating-label">😞<br>Poor</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="rating2" name="rating" value="2" class="rating-input">
+                        <label for="rating2" class="rating-label">😐<br>Fair</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="rating3" name="rating" value="3" class="rating-input">
+                        <label for="rating3" class="rating-label">🙂<br>Good</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="rating4" name="rating" value="4" class="rating-input">
+                        <label for="rating4" class="rating-label">😊<br>Great</label>
+                    </div>
+                    <div class="rating-item">
+                        <input type="radio" id="rating5" name="rating" value="5" class="rating-input">
+                        <label for="rating5" class="rating-label">🤩<br>Excellent</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="feedbackType" class="form-label">Type of Feedback</label>
+                <select id="feedbackType" name="feedbackType" class="form-select">
+                    <option value="">Select feedback type</option>
+                    <option value="general">General Feedback</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="gameplay">Gameplay Suggestion</option>
+                    <option value="difficulty">Difficulty Balance</option>
+                    <option value="graphics">Graphics/Visual</option>
+                    <option value="audio">Audio/Sound</option>
+                    <option value="controls">Controls</option>
+                    <option value="performance">Performance Issue</option>
+                    <option value="compliment">Compliment</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">What aspects of the game would you like to comment on?</label>
+                <div class="feedback-aspects">
+                    <div class="aspect-item">
+                        <input type="checkbox" id="gameplay" name="aspects[]" value="gameplay" class="checkbox-input">
+                        <label for="gameplay">🎯 Gameplay Mechanics</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="difficulty" name="aspects[]" value="difficulty" class="checkbox-input">
+                        <label for="difficulty">⚡ Difficulty Level</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="graphics" name="aspects[]" value="graphics" class="checkbox-input">
+                        <label for="graphics">🎨 Graphics & Visuals</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="audio" name="aspects[]" value="audio" class="checkbox-input">
+                        <label for="audio">🔊 Sound & Music</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="controls" name="aspects[]" value="controls" class="checkbox-input">
+                        <label for="controls">🎮 Controls & Input</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="performance" name="aspects[]" value="performance" class="checkbox-input">
+                        <label for="performance">⚙️ Performance</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="ui" name="aspects[]" value="ui" class="checkbox-input">
+                        <label for="ui">📱 User Interface</label>
+                    </div>
+                    <div class="aspect-item">
+                        <input type="checkbox" id="features" name="aspects[]" value="features" class="checkbox-input">
+                        <label for="features">✨ Features & Content</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="message" class="form-label">Your Detailed Feedback <span class="required">*</span></label>
+                <textarea id="message" name="message" class="form-textarea" placeholder="Tell us about your gaming experience! What did you love? What could be improved? Any bugs you encountered? Feature suggestions? We want to hear it all!" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="suggestion" class="form-label">Suggestions for Improvement</label>
+                <textarea id="suggestion" name="suggestion" class="form-textarea" placeholder="Any specific ideas for making this game even better? New features, gameplay tweaks, or quality of life improvements?"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">🚀 Submit Feedback</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Collect checked aspects
+            const aspects = [];
+            document.querySelectorAll('input[name="aspects[]"]:checked').forEach(checkbox => {
+                aspects.push(checkbox.value);
+            });
+            data.aspects = aspects;
+            
+            // Show success message with game-specific thank you
+            const selectedGame = data.game;
+            let gameTitle = 'Ultimate Games';
+            
+            switch(selectedGame) {
+                case 'ultimate-snake':
+                    gameTitle = 'Ultimate Snake 🐍';
+                    break;
+                case 'ultimate-pong':
+                    gameTitle = 'Ultimate Pong 🏓';
+                    break;
+                case 'ultimate-space_invaders':
+                    gameTitle = 'Ultimate Space Invaders 👾';
+                    break;
+                case 'ultimate-tetris':
+                    gameTitle = 'Ultimate Tetris 🧩';
+                    break;
+            }
+            
+            alert(`Thank you for your feedback on ${gameTitle}! 🎮\n\nYour input helps us create better gaming experiences. Keep playing and stay awesome! 🚀`);
+            
+            // Log data for development (remove in production)
+            console.log('Feedback Data:', data);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Add some interactive feedback when games are selected
+        document.querySelectorAll('input[name="game"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const gameEmojis = {
+                    'ultimate-snake': '🐍',
+                    'ultimate-pong': '🏓', 
+                    'ultimate-space_invaders': '👾',
+                    'ultimate-tetris': '🧩'
+                };
+                
+                const subtitle = document.querySelector('.form-subtitle');
+                const selectedEmoji = gameEmojis[this.value] || '🎮';
+                subtitle.textContent = `Tell us about your ${this.nextElementSibling.textContent.trim()} experience! ${selectedEmoji}`;
+            });
+        });
+    </script>
+</body>
+</html>
